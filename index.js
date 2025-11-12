@@ -11,7 +11,7 @@ import { insertCodeData } from "./src/helper/common.js";
 const app = express();
 const PORT = (() => {
   const env = process.env.ENV;
-  return env === "development" ? 7200 : 4545;
+  return env === "development" ? process.env.PORT : 4545;
 })();
 
 app.use(express.json());
@@ -37,6 +37,6 @@ connectDB()
 app.use(responseInterceptor);
 app.use("/api/v1/", router);
 app.use(globalExceptionHandler);
-app.listen(PORT, () => {
-  logger.info(`Server is running at port ${PORT}`);
+app.listen(5000, "0.0.0.0", () => {
+  logger.info(`Server is running at port 5000`);
 });

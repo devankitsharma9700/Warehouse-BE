@@ -1,0 +1,29 @@
+version: '3.9'
+
+services:
+  backend:
+    build: .
+    container_name: my-node-backend
+    ports:
+      - "5000:5000"
+    environment:
+      MONGO_URL: mongodb://mongo:27017/mydb
+      NODE_ENV: development
+    depends_on:
+      - mongo
+    volumes:
+      - .:/app
+    command: npm start
+    restart: always
+
+  mongo:
+    image: mongo:7
+    container_name: my-mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+    restart: always
+
+volumes:
+  mongo-data:

@@ -14,8 +14,7 @@ export const registerUser = async (req) => {
   }
 
   const user = await User.create({
-    firstname,
-    lastname,
+   fullname: `${firstname} ${lastname}`, 
     company,
     email,
     password,
@@ -84,5 +83,21 @@ export const loginUser = async (req) => {
     userData: user,
     message: "login successfully", 
     resCode : "LOGIN_SUCCESS"
+  }
+};
+
+
+export const userList = async (req) => {
+
+
+  const user = await User.find();
+ 
+
+
+  return {
+    success:true,
+    userData: user,
+    message: "All User fetch successfully", 
+    resCode : "USER_LIST"
   }
 };

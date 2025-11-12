@@ -15,7 +15,15 @@ const userLogin = async (req, res, next) => {
     .send(data);
 };
 
+const userList = async (req, res, next) => {
+  const data = await userService.userList(req, res, next);
+  res
+    .status(statusCodes?.ok)
+    .send(data);
+};
+
 export default {
   userRegistration,
   userLogin,
+  userList
 };
